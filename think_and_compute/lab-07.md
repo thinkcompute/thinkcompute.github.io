@@ -94,9 +94,9 @@ print(longest_word_dc(""))
 
 ```{admonition} Hint
 :class: tip dropdown
-1. Split the text into a list of words first
+1. Split the text into a list of words
 2. **Base case**: If the list has 0 words, return "". If 1 word, return that word.
-3. **Divide**: Split the word list in half
+3. **Divide**: Split the word list in half and join each half back into a text
 4. **Conquer**: Find the longest word in each half
 5. **Combine**: Compare the two longest words, return the longer one
 ```
@@ -105,7 +105,9 @@ print(longest_word_dc(""))
 :class: dropdown
 
 ```python
-def longest_in_list(words):
+def longest_word_dc(text):
+    words = text.split()
+
     # Base cases
     if len(words) == 0:
         return ""
@@ -114,25 +116,18 @@ def longest_in_list(words):
 
     # Divide
     mid = len(words) // 2
-    left_half = words[:mid]
-    right_half = words[mid:]
+    left_half = " ".join(words[:mid])
+    right_half = " ".join(words[mid:])
 
     # Conquer
-    longest_left = longest_in_list(left_half)
-    longest_right = longest_in_list(right_half)
+    longest_left = longest_word_dc(left_half)
+    longest_right = longest_word_dc(right_half)
 
     # Combine: return the longer word
     if len(longest_left) >= len(longest_right):
         return longest_left
     else:
         return longest_right
-
-
-def longest_word_dc(text):
-    if text == "":
-        return ""
-    words = text.split()
-    return longest_in_list(words)
 
 
 print(longest_word_dc("To be or not to be"))
@@ -156,34 +151,41 @@ print(longest_word_dc(""))
 ```
 longest_word_dc("Call me Ishmael")
 │
-│   text.split() → ["Call", "me", "Ishmael"]
+│   words = ["Call", "me", "Ishmael"]
+│   mid = 1
+│   left = "Call", right = "me Ishmael"
 │
-└─▶ longest_in_list(["Call", "me", "Ishmael"])
-    │
-    │   mid = 1
-    │   left = ["Call"], right = ["me", "Ishmael"]
-    │
-    ├─▶ longest_in_list(["Call"])
-    │   └── returns "Call"  [base case: 1 word]
-    │
-    ├─▶ longest_in_list(["me", "Ishmael"])
-    │   │
-    │   │   mid = 1
-    │   │
-    │   ├─▶ longest_in_list(["me"])
-    │   │   └── returns "me"
-    │   │
-    │   ├─▶ longest_in_list(["Ishmael"])
-    │   │   └── returns "Ishmael"
-    │   │
-    │   │   len("me")=2 vs len("Ishmael")=7 → "Ishmael" wins
-    │   │
-    │   └── returns "Ishmael"
-    │
-    │   len("Call")=4 vs len("Ishmael")=7 → "Ishmael" wins
-    │
-    └── returns "Ishmael"
+├─▶ longest_word_dc("Call")
+│   └── returns "Call"  [base case: 1 word]
+│
+├─▶ longest_word_dc("me Ishmael")
+│   │
+│   │   words = ["me", "Ishmael"]
+│   │   mid = 1
+│   │   left = "me", right = "Ishmael"
+│   │
+│   ├─▶ longest_word_dc("me")
+│   │   └── returns "me"
+│   │
+│   ├─▶ longest_word_dc("Ishmael")
+│   │   └── returns "Ishmael"
+│   │
+│   │   len("me")=2 vs len("Ishmael")=7 → "Ishmael" wins
+│   │
+│   └── returns "Ishmael"
+│
+│   len("Call")=4 vs len("Ishmael")=7 → "Ishmael" wins
+│
+└── returns "Ishmael"
 ```
+
+**Why the base case with 0 words?**
+
+Every recursive call receives at least one word, and the base case with 1 word ends each branch. A list of 0 words appears only when the input text is empty or contains only spaces. Without this base case, `words` would be `[]` and `mid` would be `0`, which means both halves would be `""` again: the function would call itself on the same empty text until Python raises a `RecursionError`. It returns `""` because an empty text contains no word, yet the function must still return a string.
+
+**Why `>=` and not `>`?**
+
+The two operators give different results only when the two words have the same length. With `>=`, the left word wins a tie, and the function returns the first of the longest words; with `>`, the right word wins, and the function returns the last one. For example, `longest_word_dc("cat dog")` returns `"cat"` with `>=` and `"dog"` with `>`. Python's built-in `max()` follows the same convention as `>=`: among equal items, it returns the first one.
 `````
 
 ---
@@ -197,8 +199,8 @@ This mirrors how large-scale text analysis works: divide a massive corpus into c
 ```python
 text = "To be, or not to be, that is the question"
 
-print(count_char_dc(text, "o"))    # Expected: 4
-print(count_char_dc(text, "t"))    # Expected: 5
+print(count_char_dc(text, "o"))    # Expected: 5
+print(count_char_dc(text, "t"))    # Expected: 6
 print(count_char_dc(text, ","))    # Expected: 2
 print(count_char_dc(text, "z"))    # Expected: 0
 print(count_char_dc("", "a"))      # Expected: 0
@@ -214,7 +216,10 @@ def count_char_dc(text, char):
     if len(text) == 0:
         return 0
     if len(text) == 1:
-        return 1 if text == char else 0
+        if text == char:
+            return 1
+        else:
+            return 0
 
     # Divide
     mid = len(text) // 2
@@ -230,8 +235,8 @@ def count_char_dc(text, char):
 
 text = "To be, or not to be, that is the question"
 
-print(count_char_dc(text, "o"))    # 4
-print(count_char_dc(text, "t"))    # 5
+print(count_char_dc(text, "o"))    # 5
+print(count_char_dc(text, "t"))    # 6
 print(count_char_dc(text, ","))    # 2
 print(count_char_dc(text, "z"))    # 0
 print(count_char_dc("", "a"))      # 0

@@ -364,3 +364,7 @@ def first_positive(items):
 ```
 ````
 
+```{admonition} Next lab
+:class: tip
+The next lab, {ref}`ch-lab-13`, practises lists, sets, and dictionaries step by step.
+```

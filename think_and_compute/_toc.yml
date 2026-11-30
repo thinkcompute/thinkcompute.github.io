@@ -38,6 +38,7 @@ parts:
     - file: lab-05
     - file: lab-04
     - file: lab-06
+    - file: lab-13
   - caption: "Part 4: Additional Algorithmic Techniques and Data Structures"
     numbered: False
     chapters:
