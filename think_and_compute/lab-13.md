@@ -367,3 +367,8 @@ def most_prolific(counts):
 
 The function repeats the idea of Exercise 1.3: it keeps the best item found so far. `items()` gives each author together with their count, and the function needs both: the count to compare, the author to return. Every author has at least one book, which means any of them beats the starting count of `0`.
 ````
+
+```{admonition} Next lab
+:class: tip
+The next lab, {ref}`ch-lab-06`, puts recursion into practice.
+```

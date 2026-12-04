@@ -759,7 +759,7 @@ In this lab, you learned:
 
 ```{admonition} Next lab
 :class: tip
-The next lab, {ref}`ch-lab-06`, puts recursion into practice.
+In the next lab, {ref}`ch-lab-13`, you will make practise with lists, sets, and dictionaries.
 ```
 
 ## Additional resources

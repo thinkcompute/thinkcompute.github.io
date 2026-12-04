@@ -363,8 +363,3 @@ def first_positive(items):
         return first_positive(items[1:])
 ```
 ````
-
-```{admonition} Next lab
-:class: tip
-The next lab, {ref}`ch-lab-13`, practises lists, sets, and dictionaries step by step.
-```
