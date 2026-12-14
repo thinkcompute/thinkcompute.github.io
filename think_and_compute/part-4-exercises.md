@@ -711,7 +711,7 @@ The source Python file of the code shown above is available {Download}`as part o
 `````{exercise}
 :label: part-4-ex-14
 
-Write in Python a recursive version of the function defined in the {numref}´part-4-ex-13´.
+Write in Python a recursive version of the function defined in the {numref}`part-4-ex-13`.
 
 Accompany the implementation of the function with the appropriate test cases. 
 
